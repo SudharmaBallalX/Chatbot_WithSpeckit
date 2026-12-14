@@ -1,0 +1,56 @@
+installed:
+- brownkit
+settings:
+  auto_execute_hooks: true
+hooks:
+  before_specify:
+  - extension: brownkit
+    command: speckit.brownkit.enrich
+    enabled: true
+    optional: true
+    priority: 10
+    prompt: Run BrownKit enrich to surface relevant capabilities and spec seeds for
+      this feature?
+    description: Injects capability context from existing evidence into the new specification.
+    condition: null
+  before_clarify:
+  - extension: brownkit
+    command: speckit.brownkit.enrich
+    enabled: true
+    optional: true
+    priority: 10
+    prompt: Run BrownKit enrich to surface relevant capabilities before clarifying
+      this spec?
+    description: Grounds spec clarification in the verified capability model.
+    condition: null
+  before_implement:
+  - extension: brownkit
+    command: speckit.brownkit.gate
+    enabled: true
+    optional: true
+    priority: 10
+    prompt: Run BrownKit gate to check security threats and QA risk before implementing?
+    description: Gates implementation on open STRIDE threats and QA risk score from
+      prior assessment.
+    condition: null
+  after_implement:
+  - extension: brownkit
+    command: speckit.brownkit.validate
+    enabled: true
+    optional: true
+    priority: 10
+    prompt: Run BrownKit validate to check acceptance criteria against the evidence
+      tree?
+    description: Lightweight AC check against the capability evidence — no full packaging
+      or handoff.
+    condition: null
+  before_constitution:
+  - extension: brownkit
+    command: speckit.brownkit.generate
+    enabled: true
+    optional: true
+    priority: 10
+    prompt: Run BrownKit generate to prepare capability contexts first?
+    description: Prepares capability-scoped AI contexts and spec seeds before constitution
+      update.
+    condition: null
